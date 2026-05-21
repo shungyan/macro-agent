@@ -1,0 +1,23 @@
+version: "0.1"
+
+services:
+  macro-agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    container_name: macro-agent
+    ports:
+      - "7979:7979"
+    restart: always
+
+
+  macro-mcp:
+    build:
+      context: ./mcp
+      dockerfile: Dockerfile
+    container_name: macro-mcp
+    ports:
+      - "3939:3939"
+    restart: always
+    volumes:
+      - ./mcp/seica:/app/seica
